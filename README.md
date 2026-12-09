@@ -2,7 +2,7 @@
 
 This repository holds a DNS code infrastructure for the computational modelling of fluid imbibition into a two-dimensional channel with non-flat walls. The infrastructure is designed to complement asymptotic modelling of this problem.
 
-The `wavy-channel` directory holds the most recent stable version of the code. This can be run with the below instructions.
+The `wavy-boundary` directory holds the most recent stable version of the code. This can be run with the below instructions.
 
 ## Installation of Basilisk
 
@@ -49,7 +49,7 @@ Now, run the script `1-create-directories.sh`. This will create the `interface` 
 
 ## Running the simulation
 
-The most recent version of the code is in `wavy.c`. To run, call `./2-mpirun-wavy.sh <npe>`, where `<npe>` is the number of desired MPI processes. For serial, call only `./2-run-wavy.c`.
+The most recent version of the code is in `wavy.c`. To run, call `./2-mpirun-wavy.sh <npe>`, where `<npe>` is the number of desired MPI processes. For serial, call only `./2-run-wavy.sh`.
 
 <!-- For the outputs, ensure you have the following folder structure to allow all outputs to be correctly saved (otherwise there will be an error):
 ```text
