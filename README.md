@@ -2,6 +2,8 @@
 
 This repository holds a DNS code infrastructure for the computational modelling of fluid imbibition into a two-dimensional channel with non-flat walls. The infrastructure is designed to complement asymptotic modelling of this problem.
 
+The `wavy-channel` directory holds the most recent stable version of the code. This can be run with the below instructions.
+
 ## Installation of Basilisk
 
 This section is only required if you do not already have Basilisk installed on your machine.
