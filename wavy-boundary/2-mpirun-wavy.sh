@@ -9,8 +9,22 @@ if [[ "$?" -ne 0 ]]; then
 fi
 
 echo "Removing old data..."
-rm interface/*
-rm movies/*
+directories=("interface" "movies")
+for dir in "${directories[@]}" ; do
+    if [[ -d "${dir}" ]] ; then
+        rm -rf "${dir}"
+        mkdir "${dir}"
+        echo "Cleared directory ${dir}"
+    else
+        mkdir "${dir}"
+        echo "Made directory ${dir}"
+    fi
+done
 
 echo "Running..."
-mpirun -np $1 ./wavy-mpi
+if [[ "$#" -ne 0 ]] ; then
+    nprocesses="$1"
+else
+    nprocesses="4"
+fi
+mpirun -np ${nprocesses} ./wavy-mpi

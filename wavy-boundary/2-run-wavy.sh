@@ -8,9 +8,20 @@ if [[ "$?" -ne 0 ]]; then
     exit 1
 fi
 
+echo "Removing old data..."
+directories=("interface movies")
+for dir in "${directories[@]}" ; do
+    if [[ -d "${dir}" ]] ; then
+        rm -rf "${dir}"
+        mkdir "${dir}"
+        echo "Cleared directory ${dir}"
+    else
+        mkdir "${dir}"
+        echo "Made directory ${dir}"
+    fi
+done
+
 echo "Running..."
 ./wavy
-
-open flow.mp4
 
 
