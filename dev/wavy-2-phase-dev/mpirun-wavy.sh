@@ -17,7 +17,7 @@ fi
 if [[ "$#" -gt 1 ]] ; then
     nprocesses="$2"
 else
-    nprocesses="4"
+    nprocesses="8"
 fi
 
 echo "Running..."

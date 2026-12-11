@@ -73,7 +73,7 @@ double L_ref = 1.e-1;		// Reference length of channel
 #define rhoRatio	(rhoRight/rhoLeft)				// Ratio of densities
 #define muRatio		(muRight/muLeft)				// Ratio of viscosities
 
-double thetac		= 45.;							// Contact angle in degrees
+double thetac		= 60.;							// Contact angle in degrees
 #define thetar		(thetac*pi/180.)				// Contact angle in radians
 
 #define t1			(t/T_ref)						// Dimensionless time units
@@ -131,27 +131,26 @@ u.n[embed] = dirichlet(0.);
 f[embed] = neumann(0.);
 
 	// Boundary conditions for imposed pressure
-u.t[left]  = neumann(0.); 					// Free influx
-u.n[left]  = neumann(0.);
-u.t[right] = neumann(0.);					// Free outflux
-u.n[right] = neumann(0.);
+// u.t[left]  = neumann(0.); 					// Free influx
+// u.n[left]  = neumann(0.);
+// u.t[right] = neumann(0.);					// Free outflux
+// u.n[right] = neumann(0.);
 
-p[left]   = dirichlet(nd_P(p_in));			// Imposed pressure
-pf[left]  = dirichlet_face(nd_P(p_in));			// Unsure if dirichlet_face is required here, as opposed to dirichlet
-p[right]  = dirichlet(nd_P(p_out));			// Imposed pressure
-pf[right] = dirichlet_face(nd_P(p_out));
+// p[left]   = dirichlet(nd_P(p_in));			// Imposed pressure
+// pf[left]  = dirichlet_face(nd_P(p_in));			// Unsure if dirichlet_face is required here, as opposed to dirichlet
+// p[right]  = dirichlet(nd_P(p_out));			// Imposed pressure
+// pf[right] = dirichlet_face(nd_P(p_out));
 
 	// Boundary conditions for imposed flux
-// #define flux_in_bc				(epsInv * 200.*sqrt(3)*cos(thetar) / (3*sqrt(20000.*t1*cos(thetar)+3)))
 #define flux_in_bc			(epsInv * 2. * cos(thetar) / (sqrt(6.*t1*cos(thetar) + 3.*sq(l_init))))
 #define profile_in_bc_flat		(0.5)
 #define profile_in_bc_parabolic	(0.75 * (1.-sq(y)))
 #define profile_trans_time		(0.1)
 #define profile_in_bc			((1 - clamp(t1, 0., profile_trans_time)/profile_trans_time)*profile_in_bc_flat + clamp(t1, 0., profile_trans_time)/profile_trans_time*profile_in_bc_parabolic)
-// u.t[left]  = neumann(0.); 					// Free tangential inflow
-// u.n[left]  = dirichlet(max(flux_in_bc * profile_in_bc, 0));
-// u.t[right] = neumann(0.);					// Free tangential outflow
-// u.n[right] = dirichlet(max(flux_in_bc * profile_in_bc, 0));
+u.t[left]  = neumann(0.); 					// Free tangential inflow
+u.n[left]  = dirichlet(max(flux_in_bc * profile_in_bc, 0));
+u.t[right] = neumann(0.);					// Free tangential outflow
+u.n[right] = dirichlet(max(flux_in_bc * profile_in_bc, 0));
 
 ////// Geometry of boundary perturbations
 #define bp_square3(X)	((sin(X) + sin(3*X)/3 + sin(5*X)/5)  * 4. /   pi )		// Square wave approximation
@@ -383,7 +382,9 @@ event interface_position_and_velocity(i++) {
 	int_pos = ipos;
 
 	///// FIXME: identification of position of interface using color function
-	/////		 in a way that is independent of MPI processes
+	/////		 in a way that is independent of MPI processes. Need to construct
+	///// 		 interface facets using normal and color function, then extract
+	///// 		 x-position of interface from facet coordinates
 
 }
 
