@@ -200,6 +200,6 @@ void output_polygon_mpi (scalar f1, scalar f2, char *file,
 */
 event profile_vof (t = end) {
   int nc = grid -> n, tnc = grid -> tn;
-  printf ("\n# Total number of (leaf) cells. This process (PID:%d): %d.\
+  if(pid() == 0) printf ("\n# Total number of (leaf) cells. This process (PID:%d): %d.\
     All processes: %d\n", pid(), nc, tnc);
 }

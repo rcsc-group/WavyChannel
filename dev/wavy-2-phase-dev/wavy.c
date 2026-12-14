@@ -24,6 +24,7 @@
 #include "EBM_Chongsen/embed_tension.h"
 #include "EBM_Chongsen/tmp_fraction_field.h"
 #include "output-mpi.h"
+#include "tag.h"
 
 #if MOVIES_OUTPUT
 # include "view.h"
@@ -94,27 +95,10 @@ void running_output_display(int i);
 
 ////// Directory and outputs management
 char *outdir;
-char *file_at_time(char *filename) {
-	int strlen = snprintf(NULL, 0, "%s-%09.3f.dat", filename, t1)+1;
-	char* strname = malloc(strlen);
-	snprintf(strname, strlen, "%s-%09.3f.dat", filename, t1);
-	return strname;
-}
-char *obtain_dir_file_name(char* name, char* subdir = ".") {
-	int strlen = snprintf(NULL, 0, "%s/%s/%s", outdir, subdir, name)+1;
-	char* strname = malloc(strlen);
-	snprintf(strname, strlen, "%s/%s/%s", outdir, subdir, name);
-	return strname;
-}
-void clean_file(char *filename, FILE *fp) {
-	free(filename);
-	fclose(fp);
-}
-void clean_file_at_time(char *filename1, char *filename2, FILE *fp) {
-	free(filename1);
-	free(filename2);
-	fclose(fp);
-}
+char *file_at_time(char *filename);
+char *obtain_dir_file_name(char* name, char* subdir = ".");
+void clean_file(char *filename, FILE *fp);
+void clean_file_at_time(char *filename1, char *filename2, FILE *fp);
 
 // Boundary conditions
 f[left] = dirichlet(1.);
@@ -166,7 +150,10 @@ u.n[right] = dirichlet(max(flux_in_bc * profile_in_bc, 0));
 
 int main(int argc, char** argv) {
 
-	if (read_parameters(argv[1])) return 1;
+	if (read_parameters(argv[1])) {
+		fprintf(stdout, "Input file read error\n");
+		return 1;
+	}
 
 	// Setting up directories for outputs
 	
@@ -221,8 +208,6 @@ int main(int argc, char** argv) {
 	}
 
 #if _MPI
-	// MPI_Barrier(MPI_COMM_WORLD);
-
 	MPI_Bcast(&outdir_nchar, 1, MPI_INT, 0, MPI_COMM_WORLD);
 	if(pid() != 0) outdir = malloc(outdir_nchar);
 	MPI_Bcast(outdir, outdir_nchar, MPI_CHAR, 0, MPI_COMM_WORLD);
@@ -276,8 +261,8 @@ int main(int argc, char** argv) {
 
 	fprintf(stdout, "\nWavelength of boundary perturbation: %0.9g\n", epsInv/N_periods);
 
-	fprintf(stdout, "\n%6s %8s - %9s - %7s %5s %5s - %9s %9s %9s %9s %9s\n",
-		"i", "t", "Wall time", "N", "mgu.i", "mgp.i", "u.x norm", "Gr rate", "Intf pos", "Intf vel", "Flux in");
+	fprintf(stdout, "\n%6s %8s %8s - %9s - %7s %5s %5s - %9s %9s %9s %9s %9s\n",
+		"i", "t", "dt", "Wall time", "N", "mgu.i", "mgp.i", "u.x norm", "Gr rate", "Intf pos", "Intf vel", "Flux in");
 	
 	run();
 
@@ -336,6 +321,10 @@ event init(t = 0) {
 }
 
 event early_end(i++, t1 <= t1_end) {
+
+	// Removing all droplets except for the bulk
+	remove_droplets(f, minsize=-1);
+
 	double xx = epsInv - 0.1;
 	double dyy = 0.1;
 	double max_y = min(2., 0.5*epsInv/(double)npe());
@@ -419,8 +408,8 @@ void running_output_display(int i) {
 	// Computation of current mean growth rate
 	double growth_rate = (sq(int_pos) - sq(l_init*epsInv))/t1;
 	
-	fprintf(stdout, "%06d %8.4g - %9.3g - %7ld %5d %5d - %9.5g %9.5g %9.5g %9.5g %9.5g\n",
-		i, t1, s.real, grid->tn, mgu.i, mgp.i, normf(u.x).rms, growth_rate, int_pos, int_vel, inlet_flux);
+	fprintf(stdout, "%06d %8.2g %8.2g - %9.3g - %7ld %5d %5d - %9.5g %9.5g %9.5g %9.5g %9.5g\n",
+		i, t1, dt/T_ref, s.real, grid->tn, mgu.i, mgp.i, normf(u.x).rms, growth_rate, int_pos, int_vel, inlet_flux);
 
 }
 
@@ -649,4 +638,29 @@ int read_parameters(char* fname) {
 
 	return 0;
 
+}
+
+char *file_at_time(char *filename) {
+	int strlen = snprintf(NULL, 0, "%s-%09.3f.dat", filename, t1)+1;
+	char* strname = malloc(strlen);
+	snprintf(strname, strlen, "%s-%09.3f.dat", filename, t1);
+	return strname;
+}
+
+char *obtain_dir_file_name(char* name, char* subdir = ".") {
+	int strlen = snprintf(NULL, 0, "%s/%s/%s", outdir, subdir, name)+1;
+	char* strname = malloc(strlen);
+	snprintf(strname, strlen, "%s/%s/%s", outdir, subdir, name);
+	return strname;
+}
+
+void clean_file(char *filename, FILE *fp) {
+	free(filename);
+	fclose(fp);
+}
+
+void clean_file_at_time(char *filename1, char *filename2, FILE *fp) {
+	free(filename1);
+	free(filename2);
+	fclose(fp);
 }

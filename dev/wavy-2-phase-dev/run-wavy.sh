@@ -11,6 +11,6 @@ fi
 echo "Running..."
 ./wavy
 
-open flow.mp4
+# open flow.mp4
 
 
