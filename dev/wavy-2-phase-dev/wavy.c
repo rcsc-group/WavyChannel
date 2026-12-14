@@ -168,42 +168,65 @@ int main(int argc, char** argv) {
 
 	if (read_parameters(argv[1])) return 1;
 
-	// Setting up main output directory
+	// Setting up directories for outputs
+	
+	int outdir_nchar;
+	if(pid() == 0) {
 
-		// "%s-%02d-%03ld-%.1e-%.1e", "fields", MAX_LEVEL, lround(thetac), eps, l_init
-	int outdir_len = snprintf(NULL, 0, "%s-%02d-%03ld", "fields", MAX_LEVEL, lround(thetac))+1;
-	outdir = malloc(outdir_len);
-	snprintf(outdir, outdir_len, "%s-%02d-%03ld", "fields", MAX_LEVEL, lround(thetac));
+		// Outermost directory
+		int dirlenb;
+		char *dir0 = "fields", *dir1, *dir2;
+		struct stat st = {0};
+		if(stat(dir0, &st) != 0) { // Global output directory doesn't yet exist
+			mkdir(dir0, 0777);
+			fprintf(stdout, "Made global outputs directory %s\n", dir0);
+		}
+		
+		// Parameter-specific directory (Level, Contact Angle)
+		dirlenb = snprintf(NULL, 0, "%s/%02d-%03ld", dir0, MAX_LEVEL, lround(thetac))+1;
+		dir1 = malloc(dirlenb);
+		snprintf(dir1, dirlenb, "%s/%02d-%03ld", dir0, MAX_LEVEL, lround(thetac));
 
-	// Handling duplicate directories
-	struct stat st = {0};
-	if(stat(outdir, &st) == 0) { // Directory already exists; append unix timestamp
-		long int timestamp = (long int) time(NULL);
-		outdir_len = snprintf(NULL, 0, "%s-%ld", outdir, timestamp)+1;
+		if(stat(dir1, &st) != 0) { // Parameter-specific output directory doesn't yet exist
+			mkdir(dir1, 0777);
+			fprintf(stdout, "Made parameter-specific outputs directory %s\n", dir1);
+		}
+		
+		// Simulation instance directory
+		for(int dirN=0; dirN<1000; dirN++) {
+			dirlenb = snprintf(NULL, 0, "%s/%03d", dir1, dirN)+1;
+			dir2 = malloc(dirlenb);
+			snprintf(dir2, dirlenb, "%s/%03d", dir1, dirN);
 
-		char *outdir_temp;
-		outdir_temp = malloc(outdir_len);
+			if(stat(dir2, &st) != 0) { // Simulation instance directory doesn't yet exist
+				mkdir(dir2, 0777);
+				fprintf(stdout, "Made instance directory %s\n", dir2);
+				outdir = dir2;
+				outdir_nchar = dirlenb;
+				free(dir1);
+				break;
+			} else {
+				free(dir2);
+			}
+		}
 
-		snprintf(outdir_temp, outdir_len, "%s-%ld", outdir, timestamp);
-		free(outdir);
-		outdir = outdir_temp;
+		// Subdirectories for extracted outputs
+		char *out_arrays[] = {"interface", "local-pressure", "pressure", "u-x-vel", "movies"};
+		for (int i = 0; i < sizeof(out_arrays) / sizeof(char*); i++) {
+			char *subdir = obtain_dir_file_name(out_arrays[i]);
+			mkdir(subdir, 0777);
+			fprintf(stdout, "Made sub-directory %s\n", subdir);
+			free(subdir);
+		}
 	}
 
 #if _MPI
-	MPI_Barrier(MPI_COMM_WORLD);
+	// MPI_Barrier(MPI_COMM_WORLD);
+
+	MPI_Bcast(&outdir_nchar, 1, MPI_INT, 0, MPI_COMM_WORLD);
+	if(pid() != 0) outdir = malloc(outdir_nchar);
+	MPI_Bcast(outdir, outdir_nchar, MPI_CHAR, 0, MPI_COMM_WORLD);
 #endif
-
-	if (pid() == 0) mkdir(outdir, 0777);
-	fprintf(stdout, "Made global directory %s\n", outdir);
-
-	// Setting up subdirectories for outputs
-	char *out_arrays[] = {"interface", "local-pressure", "pressure", "u-x-vel", "movies"};
-	for (int i = 0; i < sizeof(out_arrays) / sizeof(char*); i++) {
-		char *subdir = obtain_dir_file_name(out_arrays[i]);
-		if (pid() == 0) mkdir(subdir, 0777);
-		fprintf(stdout, "Made sub-directory %s\n", subdir);
-		free(subdir);
-	}
 
 #if TREE
 	// Tree grid
