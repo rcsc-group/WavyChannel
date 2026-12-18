@@ -28,6 +28,7 @@ At the inlet and outlet, we have the choice of one of the three following:
 - Constant dimensionless inlet/outlet pressure, $p=0$
 - Constant dimensionless inlet flux, $Q=10$ with poiseuille profile, and free outflow
 - Decaying dimensionless inlet flux, given by the below expression and with poiseuille profile, and free outflow
+
 $$ Q_{decay}(t) = \frac{2\cos{(\theta)}}{\varepsilon\sqrt{6t\cos{(\theta)} + 3\ell_0^2}} $$
 
 For geometric assumptions, we have that
@@ -76,6 +77,7 @@ At the inlet and outlet, we have the choice of one of the three following:
 - Constant dimensionless inlet/outlet pressure, $p=0$
 - Constant dimensionless inlet flux, $Q=10$ with poiseuille profile, and free outflow
 - Decaying dimensionless inlet flux, given by the below expression and with poiseuille profile, and free outflow
+
 $$ Q_{decay}(t) = \frac{2\cos{(\theta)}}{\varepsilon\sqrt{6t\cos{(\theta)} + 3\ell_0^2}} $$
 
 For geometric assumptions, we have that
@@ -126,6 +128,7 @@ At the inlet and outlet, we have the choice of one of the three following:
 - Constant dimensionless inlet/outlet pressure, $p=0$
 - Constant dimensionless inlet flux, $Q=10$ with poiseuille profile, and free outflow
 - Decaying dimensionless inlet flux, given by the below expression and with poiseuille profile, and free outflow
+
 $$ Q_{decay}(t) = \frac{2\cos{(\theta)}}{\varepsilon\sqrt{6t\cos{(\theta)} + 3\ell_0^2}} $$
 
 For geometric assumptions, we have that
