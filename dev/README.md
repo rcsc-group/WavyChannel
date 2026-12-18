@@ -13,7 +13,7 @@ We have the dimensioned parameters
 
 Under similar scalings as for the asymptotics, modified for square coordinates, we obtain the dimensionless parameters in the required regime
 
-- $\varepsilson = 1\times 10^{-2}$ (Aspect ratio),
+- $\varepsilon = 1\times 10^{-2}$ (Aspect ratio),
 - $\mathrm{Re} = 1\times 10^{-1}$ (Reynolds number).
 
 Under these scalings, we also obtain the dimensionless fluid properties
@@ -28,6 +28,9 @@ At the inlet and outlet, we have the choice of one of the three following:
 - Constant dimensionless inlet/outlet pressure, $p=0$
 - Constant dimensionless inlet flux, $Q=10$ with poiseuille profile, and free outflow
 - Decaying dimensionless inlet flux, given by the below expression and with poiseuille profile, and free outflow
+$$
+Q_{decay}(t) = \frac{2\cos{(\theta)}}{\varepsilon\sqrt{6t\cos{(\theta)} + 3\ell_0^2}}
+$$
 
 For geometric assumptions, we have that
 
@@ -38,7 +41,7 @@ For geometric assumptions, we have that
 
 #### Analytical solution
 
-Under the above assumptions, we get the analytical solution as follows:
+Under the above assumptions, we get the analytical solutions as follows:
 
 
 ## Two-phase, perturbed topography
@@ -56,8 +59,8 @@ We have the dimensioned parameters (fluid 1 is the invading phase, fluid 2 is de
 
 Under similar scalings as for the asymptotics, modified for square coordinates, we obtain the dimensionless parameters in the required regime
 
-- $\varepsilson = 1\times 10^{-2}$ (Aspect ratio),
-- $\varepsilson\mathrm{Re} = 1\times 10^{-3}$ (Reynolds number),
+- $\varepsilon = 1\times 10^{-2}$ (Aspect ratio),
+- $\varepsilon\mathrm{Re} = 1\times 10^{-3}$ (Reynolds number),
 - $\mathrm{Ca} = 1\times 10^{-2}$ (Capillary number),
 - $\bar{\rho} = 1\times 10^{-3}$ (Density ratio),
 - $\bar{\mu} = 1\times 10^{-2}$ (Viscosity ratio).
@@ -75,6 +78,9 @@ At the inlet and outlet, we have the choice of one of the three following:
 - Constant dimensionless inlet/outlet pressure, $p=0$
 - Constant dimensionless inlet flux, $Q=10$ with poiseuille profile, and free outflow
 - Decaying dimensionless inlet flux, given by the below expression and with poiseuille profile, and free outflow
+$$
+Q_{decay}(t) = \frac{2\cos{(\theta)}}{\varepsilon\sqrt{6t\cos{(\theta)} + 3\ell_0^2}}
+$$
 
 For geometric assumptions, we have that
 
@@ -86,7 +92,7 @@ For geometric assumptions, we have that
 
 #### Analytical solution
 
-Under the above assumptions, we get the analytical solution as follows:
+Under the above assumptions, we get the analytical solutions as follows:
 
 
 
@@ -105,8 +111,8 @@ We have the dimensioned parameters (fluid 1 is the invading phase, fluid 2 is de
 
 Under similar scalings as for the asymptotics, modified for square coordinates, we obtain the dimensionless parameters in the required regime
 
-- $\varepsilson = 1\times 10^{-2}$ (Aspect ratio),
-- $\varepsilson\mathrm{Re} = 1\times 10^{-3}$ (Reynolds number),
+- $\varepsilon = 1\times 10^{-2}$ (Aspect ratio),
+- $\varepsilon\mathrm{Re} = 1\times 10^{-3}$ (Reynolds number),
 - $\mathrm{Ca} = 1\times 10^{-2}$ (Capillary number),
 - $\bar{\rho} = 1\times 10^{-3}$ (Density ratio),
 - $\bar{\mu} = 1\times 10^{-2}$ (Viscosity ratio).
@@ -124,6 +130,9 @@ At the inlet and outlet, we have the choice of one of the three following:
 - Constant dimensionless inlet/outlet pressure, $p=0$
 - Constant dimensionless inlet flux, $Q=10$ with poiseuille profile, and free outflow
 - Decaying dimensionless inlet flux, given by the below expression and with poiseuille profile, and free outflow
+$$
+Q_{decay}(t) = \frac{2\cos{(\theta)}}{\varepsilon\sqrt{6t\cos{(\theta)} + 3\ell_0^2}}
+$$
 
 For geometric assumptions, we have that
 
@@ -135,7 +144,7 @@ For geometric assumptions, we have that
 
 #### Analytical solution
 
-Under the above assumptions, we get the analytical solution as follows:
+Under the above assumptions, we get the analytical solutions as follows:
 
 
 
